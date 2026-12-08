@@ -4,7 +4,7 @@ This script automates the installation and configuration of Nextcloud on an Ubun
 
 ## Author
 
-- **Kristian Gasic** - i just changed it to use PHP 8.3 ;)
+- **Kristian Gasic** - i just changed it to use PHP 8.4 ;)
 - Provided by **ZeroPing.sh**
 - License: Free for use
 
@@ -53,7 +53,7 @@ This script automates the installation and configuration of Nextcloud on an Ubun
 
 - **Function to gather user input:** Prompts the user for MariaDB credentials and the subdomain.
 - **Function to create installation log:** Records the details of the installation, including the MariaDB password in plain text, for future reference.
-- **Function to install Nextcloud:** Installs and configures Apache, MariaDB, PHP 8.1, Redis, and Opcache. Downloads and sets up Nextcloud.
+- **Function to install Nextcloud:** Installs and configures Apache, MariaDB, PHP 8.4, Redis, and Opcache. Downloads and sets up Nextcloud.
 - **Function to install SSL:** Optionally installs SSL certificates using Certbot.
 
 ## Notes

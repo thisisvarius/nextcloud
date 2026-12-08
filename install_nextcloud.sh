@@ -92,28 +92,28 @@ echo "Updating system packages..." | tee -a "$LOG_FILE"
         exit 1;
     }
 
-    echo "Installing PHP 8.3 and required modules..." | tee -a "$LOG_FILE" 
+    echo "Installing PHP 8.4 and required modules..." | tee -a "$LOG_FILE" 
     sudo apt install \
-    php8.3 \
-    php8.3-bcmath \
-    php8.3-bz2 \
-    php8.3-cli \
-    php8.3-common \
-    php8.3-curl \
-    php8.3-dev \
-    php8.3-fpm \
-    php8.3-gd \
-    php8.3-gmp \
-    php8.3-imagick \
-    php8.3-intl \
-    php8.3-mbstring \
-    php8.3-mysql \
-    php8.3-redis \
-    php8.3-soap \
-    php8.3-xml \
-    php8.3-zip \
-    php8.3-opcache \
-    php8.3-apcu \
+    php8.4 \
+    php8.4-bcmath \
+    php8.4-bz2 \
+    php8.4-cli \
+    php8.4-common \
+    php8.4-curl \
+    php8.4-dev \
+    php8.4-fpm \
+    php8.4-gd \
+    php8.4-gmp \
+    php8.4-imagick \
+    php8.4-intl \
+    php8.4-mbstring \
+    php8.4-mysql \
+    php8.4-redis \
+    php8.4-soap \
+    php8.4-xml \
+    php8.4-zip \
+    php8.4-opcache \
+    php8.4-apcu \
     libapache2-mod-fcgid \
     -y || { echo "Failed to install PHP packages" | tee -a "$LOG_FILE"; exit 1; }
 
@@ -264,9 +264,9 @@ echo "##################################################################"
     echo "Configuring PHP FPM and MPM..." | tee -a "$LOG_FILE"
     sudo systemctl stop apache2 || { echo "Failed to stop Apache" | tee -a "$LOG_FILE"; exit 1; }
     sudo a2dissite '*' || { echo "Failed to disable sites" | tee -a "$LOG_FILE"; exit 1; }
-    sudo a2dismod php8.3 mpm_prefork mpm_worker | tee -a "$LOG_FILE"
+    sudo a2dismod php8.4 mpm_prefork mpm_worker | tee -a "$LOG_FILE"
     sudo a2enmod mpm_event proxy proxy_fcgi setenvif | tee -a "$LOG_FILE"
-    sudo a2enconf php8.3-fpm | tee -a "$LOG_FILE"
+    sudo a2enconf php8.4-fpm | tee -a "$LOG_FILE"
     sudo systemctl restart apache2 || { echo "Failed to restart Apache" | tee -a "$LOG_FILE"; exit 1; }
     echo "Testing Apache configuration..." | tee -a "$LOG_FILE"
     sudo apachectl configtest 2>&1 | tee -a "$LOG_FILE"
@@ -277,25 +277,25 @@ echo "##################################################################"
 
     # Uncomment environment variables in PHP FPM config
     echo "Uncommenting environment variables in PHP FPM config..." | tee -a "$LOG_FILE"
-    if [ -f /etc/php/8.3/fpm/pool.d/www.conf ]; then
-        sudo sed -i "s/^;env\[HOSTNAME\] =.*/env[HOSTNAME] = \$HOSTNAME/" /etc/php/8.3/fpm/pool.d/www.conf
-        sudo sed -i "s/^;env\[PATH\] =.*/env[PATH] = \/usr\/local\/bin:\/usr\/bin:\/bin/" /etc/php/8.3/fpm/pool.d/www.conf
-        sudo sed -i "s/^;env\[TMP\] =.*/env[TMP] = \/tmp/" /etc/php/8.3/fpm/pool.d/www.conf
-        sudo sed -i "s/^;env\[TMPDIR\] =.*/env[TMPDIR] = \/tmp/" /etc/php/8.3/fpm/pool.d/www.conf
-        sudo sed -i "s/^;env\[TEMP\] =.*/env[TEMP] = \/tmp/" /etc/php/8.3/fpm/pool.d/www.conf
+    if [ -f /etc/php/8.4/fpm/pool.d/www.conf ]; then
+        sudo sed -i "s/^;env\[HOSTNAME\] =.*/env[HOSTNAME] = \$HOSTNAME/" /etc/php/8.4/fpm/pool.d/www.conf
+        sudo sed -i "s/^;env\[PATH\] =.*/env[PATH] = \/usr\/local\/bin:\/usr\/bin:\/bin/" /etc/php/8.4/fpm/pool.d/www.conf
+        sudo sed -i "s/^;env\[TMP\] =.*/env[TMP] = \/tmp/" /etc/php/8.4/fpm/pool.d/www.conf
+        sudo sed -i "s/^;env\[TMPDIR\] =.*/env[TMPDIR] = \/tmp/" /etc/php/8.4/fpm/pool.d/www.conf
+        sudo sed -i "s/^;env\[TEMP\] =.*/env[TEMP] = \/tmp/" /etc/php/8.4/fpm/pool.d/www.conf
         # Update server counts
-        sudo sed -i "s/^pm.max_children = [0-9]\+/pm.max_children = 64/" /etc/php/8.3/fpm/pool.d/www.conf
-        sudo sed -i "s/^pm.start_servers = [0-9]\+/pm.start_servers = 16/" /etc/php/8.3/fpm/pool.d/www.conf
-        sudo sed -i "s/^pm.min_spare_servers = [0-9]\+/pm.min_spare_servers = 16/" /etc/php/8.3/fpm/pool.d/www.conf
-        sudo sed -i "s/^pm.max_spare_servers = [0-9]\+/pm.max_spare_servers = 32/" /etc/php/8.3/fpm/pool.d/www.conf
+        sudo sed -i "s/^pm.max_children = [0-9]\+/pm.max_children = 64/" /etc/php/8.4/fpm/pool.d/www.conf
+        sudo sed -i "s/^pm.start_servers = [0-9]\+/pm.start_servers = 16/" /etc/php/8.4/fpm/pool.d/www.conf
+        sudo sed -i "s/^pm.min_spare_servers = [0-9]\+/pm.min_spare_servers = 16/" /etc/php/8.4/fpm/pool.d/www.conf
+        sudo sed -i "s/^pm.max_spare_servers = [0-9]\+/pm.max_spare_servers = 32/" /etc/php/8.4/fpm/pool.d/www.conf
     fi
-    sudo systemctl reload php8.3-fpm.service || { echo "Failed to reload PHP FPM" | tee -a "$LOG_FILE"; exit 1; }
+    sudo systemctl reload php8.4-fpm.service || { echo "Failed to reload PHP FPM" | tee -a "$LOG_FILE"; exit 1; }
 
     echo "PHP FPM configured successfully!" | tee -a "$LOG_FILE"
 
     # Configure PHP Opcache, APCU, and Upload Settings
     echo "Configuring PHP Opcache, APCU, and Upload settings..." | tee -a "$LOG_FILE"
-    sudo mkdir -p /etc/php/8.3/apache2/conf.d || { 
+    sudo mkdir -p /etc/php/8.4/apache2/conf.d || { 
         echo "Failed to create PHP config directory" | tee -a "$LOG_FILE"; 
         exit 1; 
     }
@@ -316,7 +316,7 @@ opcache.jit=1255
 opcache.jit_buffer_size=128M
 EOF
     )
-    create_php_config "/etc/php/8.3/fpm/conf.d/10-opcache.ini" "$OPCACHE_CONFIG"
+    create_php_config "/etc/php/8.4/fpm/conf.d/10-opcache.ini" "$OPCACHE_CONFIG"
 
     # Setup Upload settings
     echo "Configuring PHP upload settings..." | tee -a "$LOG_FILE"
@@ -328,7 +328,7 @@ max_execution_time=3600
 max_input_time=3600
 EOF
     )
-    create_php_config "/etc/php/8.3/fpm/conf.d/20-upload.ini" "$UPLOAD_CONFIG"
+    create_php_config "/etc/php/8.4/fpm/conf.d/20-upload.ini" "$UPLOAD_CONFIG"
 
     # Setup APCU
     echo "Setting up PHP APCU..." | tee -a "$LOG_FILE"
@@ -338,7 +338,7 @@ apc.enabled=1
 apc.enable_cli=1
 EOF
     )
-    create_php_config "/etc/php/8.3/fpm/conf.d/20-apcu.ini" "$APCU_CONFIG"
+    create_php_config "/etc/php/8.4/fpm/conf.d/20-apcu.ini" "$APCU_CONFIG"
 
     echo "Configuring Redis..." | tee -a "$LOG_FILE"
     sudo usermod -a -G redis www-data
@@ -352,10 +352,10 @@ EOF
     fi
 
     REDIS_SETTINGS=("apc.enable_cli=1" "redis.session.locking_enabled=1" "redis.session.lock_retries=-1" "redis.session.lock_wait_time=10000")
-    EXISTING_LINES=$(grep -Fxc "${REDIS_SETTINGS[0]}" "/etc/php/8.3/fpm/php.ini")
+    EXISTING_LINES=$(grep -Fxc "${REDIS_SETTINGS[0]}" "/etc/php/8.4/fpm/php.ini")
 
     if [ "$EXISTING_LINES" -eq 0 ]; then
-        sudo sed -i "1a ${REDIS_SETTINGS[0]}\n${REDIS_SETTINGS[1]}\n${REDIS_SETTINGS[2]}" "/etc/php/8.3/fpm/php.ini" || {
+        sudo sed -i "1a ${REDIS_SETTINGS[0]}\n${REDIS_SETTINGS[1]}\n${REDIS_SETTINGS[2]}" "/etc/php/8.4/fpm/php.ini" || {
             echo "Failed to add redis settings to php-fpm" | tee -a "$LOG_FILE";
             exit 1;
         }
@@ -363,7 +363,7 @@ EOF
         echo "Redis settings already exist, skipping modification." | tee -a "$LOG_FILE";
     fi
 
-    sudo service php8.3-fpm restart || { echo "Failed to restart PHP FPM" | tee -a "$LOG_FILE"; exit 1; }
+    sudo service php8.4-fpm restart || { echo "Failed to restart PHP FPM" | tee -a "$LOG_FILE"; exit 1; }
     sudo systemctl restart apache2 || { echo "Failed to restart Apache" | tee -a "$LOG_FILE"; exit 1; }
     sudo systemctl restart redis-server || { echo "Failed to restart Redis" | tee -a "$LOG_FILE"; exit 1; }
     echo "Redis configured successfully!" | tee -a "$LOG_FILE"
